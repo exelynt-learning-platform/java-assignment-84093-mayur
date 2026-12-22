@@ -3,8 +3,8 @@ package javaProgramming;
 
 public class ThisOverloadDemo {
 
-	// Declared Student class with fields name, marks
-	public class Student{
+	// Declared static nested Student class with fields name, marks
+	public static class Student{
 		String name;
 		double marks;
 		
@@ -37,24 +37,21 @@ public class ThisOverloadDemo {
 	//main method
 	public static void main(String[] args) {
 		
-		ThisOverloadDemo t = new ThisOverloadDemo();
-		
-		 // Object using default constructor
-		ThisOverloadDemo.Student s1=t.new Student();
-		
-		// Object using parameterized constructor
-		ThisOverloadDemo.Student s2 =t.new Student("Ramesh", 89.34);
-		
-		 // Calling overloaded methods
-		s1.displayDetails();
+		// Creating objects using two constructors
+        Student s1 = new Student();
 
-		System.out.println("======================");
+        Student s2 = new Student("Ramesh", 89.34);
 
-		s2.displayDetails();
+        // Calling overloaded methods
+        s1.displayDetails();
 
-		System.out.println("======================");
+        System.out.println("======================");
 
-		s2.displayDetails('A');
+        s2.displayDetails();
+
+        System.out.println("======================");
+
+        s2.displayDetails('A');
 	}
 	
 }
